@@ -1,0 +1,7 @@
+User : ID, date, nom, mail, mdp, statue, ID_subject
+Subject : ID, date, titre, statue, favoris, ID_message
+List : ID, date, favoris, ID_subject
+Message : ID, date, contenu, image, ID_user, ID_mention
+Card : ID, date, nom, information, image
+Catégorie : ID, date, nom, ID_card
+mention : ID, date, contenu

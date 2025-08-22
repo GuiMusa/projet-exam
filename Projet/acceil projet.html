@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum de Discussion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 1024px;
+            margin: auto;
+            padding: 2rem;
+        }
+        @media (max-width: 767px) {
+            .mobile-hidden {
+                display: none;
+            }
+        }
+        /* Modification pour les sidebars fixes (non sticky) */
+        .sidebar-container {
+            height: fit-content;
+        }
+        .left-sidebar {
+            width: 16rem;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-left: 0;
+        }
+        .right-sidebar {
+            width: 16rem;
+            background-color: white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            margin-right: 0;
+        }
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 0 1rem;
+        }
+        /* Ajustement de l'espacement global */
+        .content-wrapper {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+
+<!-- Header -->
+<header class="bg-white shadow-sm py-4">
+    <div class="container flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <a href="#" class="text-2xl font-bold text-gray-800">Forum de discussion</a>
+        <!-- Search Bar -->
+        <div class="relative w-full md:w-1/2 max-w-md">
+            <input type="text" placeholder="Rechercher un sujet..." class="w-full pl-10 pr-4 py-2 rounded-md border border-gray-300 focus:outline-none focus:border-orange-500 text-gray-700">
+            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+        </div>
+        <nav class="flex items-center space-x-2">
+            <a href="#" class="text-gray-600 hover:text-orange-700 px-3 py-2 rounded-md font-medium">Accueil</a>
+            <a href="#" class="text-gray-600 hover:text-orange-700 px-3 py-2 rounded-md font-medium">Sujets</a>
+            <a href="#" class="text-gray-600 hover:text-orange-700 px-3 py-2 rounded-md font-medium">Infos</a>
+            <a href="#" class="text-white bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded-md font-medium">Se connecter</a>
+        </nav>
+    </div>
+</header>
+
+<div class="content-wrapper">
+    <!-- Left Sidebar - Fixe (ne suit pas le défilement) -->
+    <aside class="left-sidebar mobile-hidden md:block sidebar-container">
+        <!-- Favorite Discussions Section -->
+        <div class="mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-2 cursor-pointer" onclick="toggleFavorites()">
+                <span class="inline-block transition-transform duration-200" id="favorites-arrow">▼</span> Discussions favorites
+            </h2>
+            <ul id="favorites-list" class="space-y-4">
+                <li class="border-b border-gray-200 pb-3">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Comment résoudre les erreurs CORS ?</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Jean Dupont</span> • <span class="text-gray-700">2024-08-15</span>
+                    </p>
+                    <span class="bg-blue-200 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Web</span>
+                </li>
+                <li class="border-b border-gray-200 pb-3 pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Les meilleurs outils DevOps en 2024</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Marie Laurent</span> • <span class="text-gray-700">2024-08-12</span>
+                    </p>
+                    <span class="bg-green-200 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">DevOps</span>
+                </li>
+                <li class="border-b border-gray-200 pb-3 pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Guide complet de React Hooks</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Thomas Martin</span> • <span class="text-gray-700">2024-08-10</span>
+                    </p>
+                    <span class="bg-cyan-200 text-cyan-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">React</span>
+                </li>
+                <li class="pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Introduction à GraphQL</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Sophie Leroux</span> • <span class="text-gray-700">2024-08-08</span>
+                    </p>
+                    <span class="bg-pink-200 text-pink-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">API</span>
+                </li>
+            </ul>
+        </div>
+        
+        <!-- Recently Visited Discussions Section -->
+        <div class="mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-2 cursor-pointer" onclick="toggleRecent()">
+                <span class="inline-block transition-transform duration-200" id="recent-arrow">▼</span> Récemment visité
+            </h2>
+            <ul id="recent-list" class="space-y-4">
+                <li class="border-b border-gray-200 pb-3">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Optimisation des performances SQL</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Paul Bernard</span> • <span class="text-gray-700">2024-08-18</span>
+                    </p>
+                    <span class="bg-rose-200 text-rose-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Base de données</span>
+                </li>
+                <li class="border-b border-gray-200 pb-3 pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Les nouveautés de Python 3.11</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Lucie Petit</span> • <span class="text-gray-700">2024-08-17</span>
+                    </p>
+                    <span class="bg-amber-200 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Python</span>
+                </li>
+                <li class="border-b border-gray-200 pb-3 pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Configurer un serveur Linux sécurisé</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Marc Dubois</span> • <span class="text-gray-700">2024-08-16</span>
+                    </p>
+                    <span class="bg-red-200 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Sécurité</span>
+                </li>
+                <li class="border-b border-gray-200 pb-3 pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Comparatif : Vue vs React vs Angular</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Émilie Moreau</span> • <span class="text-gray-700">2024-08-15</span>
+                    </p>
+                    <span class="bg-purple-200 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Frontend</span>
+                </li>
+                <li class="pt-2">
+                    <a href="#" class="block text-gray-600 hover:text-orange-600 font-medium mb-1">Déploiement continu avec GitHub Actions</a>
+                    <p class="text-xs text-gray-500 mb-1">
+                        Par <span class="text-gray-700">Nicolas Leroy</span> • <span class="text-gray-700">2024-08-14</span>
+                    </p>
+                    <span class="bg-indigo-200 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">CI/CD</span>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topics List Section -->
+        <section id="topic-list-section" class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-4">Sujets récents</h1>
+            <div class="bg-white shadow-md rounded-lg p-6" id="topic-list">
+                <!-- Topic Example 1 with Category -->
+                <div class="flex items-center justify-between space-x-4 border-b pb-4 mb-4 last:border-b-0 last:pb-0 cursor-pointer hover:bg-orange-50 transition-colors duration-200 rounded-md p-2 -m-2" onclick="showSubjectView()">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <a href="#" class="hover:underline">Titre du sujet de discussion</a>
+                            </h2>
+                            <p class="text-sm text-gray-500">
+                                Créé par <span class="text-gray-700 font-medium">Nom de l'utilisateur</span> le <span class="text-gray-700 font-medium">2024-08-18</span>
+                            </p>
+                            <!-- Category added here -->
+                            <span class="bg-amber-200 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">Programmation</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 text-right space-x-2">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </div>
+                <!-- Topic Example 2 with Category -->
+                <div class="flex items-center justify-between space-x-4 border-b pb-4 mb-4 last:border-b-0 last:pb-0 cursor-pointer hover:bg-orange-50 transition-colors duration-200 rounded-md p-2 -m-2" onclick="showSubjectView()">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <a href="#" class="hover:underline">Comment débuter avec les bases de données ?</a>
+                            </h2>
+                            <p class="text-sm text-gray-500">
+                                Créé par <span class="text-gray-700 font-medium">Jane Doe</span> le <span class="text-gray-700 font-medium">2024-08-17</span>
+                            </p>
+                            <!-- Category added here -->
+                            <span class="bg-rose-200 text-rose-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">Base de données</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 text-right space-x-2">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </div>
+                <!-- Additional topics to demonstrate scrolling -->
+                <div class="flex items-center justify-between space-x-4 border-b pb-4 mb-4 last:border-b-0 last:pb-0 cursor-pointer hover:bg-orange-50 transition-colors duration-200 rounded-md p-2 -m-2" onclick="showSubjectView()">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <a href="#" class="hover:underline">Les meilleurs frameworks JavaScript en 2024</a>
+                            </h2>
+                            <p class="text-sm text-gray-500">
+                                Créé par <span class="text-gray-700 font-medium">John Smith</span> le <span class="text-gray-700 font-medium">2024-08-16</span>
+                            </p>
+                            <span class="bg-blue-200 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 text-right space-x-2">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between space-x-4 border-b pb-4 mb-4 last:border-b-0 last:pb-0 cursor-pointer hover:bg-orange-50 transition-colors duration-200 rounded-md p-2 -m-2" onclick="showSubjectView()">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <a href="#" class="hover:underline">Introduction à l'intelligence artificielle</a>
+                            </h2>
+                            <p class="text-sm text-gray-500">
+                                Créé par <span class="text-gray-700 font-medium">Alice Johnson</span> le <span class="text-gray-700 font-medium">2024-08-15</span>
+                            </p>
+                            <span class="bg-purple-200 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">IA</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 text-right space-x-2">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between space-x-4 border-b pb-4 mb-4 last:border-b-0 last:pb-0 cursor-pointer hover:bg-orange-50 transition-colors duration-200 rounded-md p-2 -m-2" onclick="showSubjectView()">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <a href="#" class="hover:underline">Conseils pour optimiser les performances web</a>
+                            </h2>
+                            <p class="text-sm text-gray-500">
+                                Créé par <span class="text-gray-700 font-medium">Robert Brown</span> le <span class="text-gray-700 font-medium">2024-08-14</span>
+                            </p>
+                            <span class="bg-green-200 text-green-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">Performance</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 text-right space-x-2">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between space-x-4 border-b pb-4 mb-4 last:border-b-0 last:pb-0 cursor-pointer hover:bg-orange-50 transition-colors duration-200 rounded-md p-2 -m-2" onclick="showSubjectView()">
+                    <div class="flex items-center space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-10 w-10 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1">
+                            <h2 class="text-lg font-semibold text-gray-800">
+                                <a href="#" class="hover:underline">Les bases de la cybersécurité pour les développeurs</a>
+                            </h2>
+                            <p class="text-sm text-gray-500">
+                                Créé par <span class="text-gray-700 font-medium">Sophia Lee</span> le <span class="text-gray-700 font-medium">2024-08-13</span>
+                            </p>
+                            <span class="bg-red-200 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">Sécurité</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 text-right space-x-2">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detailed Subject View Section (initially hidden) -->
+        <section id="subject-view-section" class="mb-8 hidden">
+            <div class="bg-white shadow-md rounded-lg p-6">
+                <button onclick="hideSubjectView()" class="mb-4 px-4 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300">
+                    < Retour à la liste
+                </button>
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Titre du sujet de discussion</h1>
+                <p class="text-sm text-gray-500 mb-4">
+                    Publié par <span class="text-gray-700 font-medium">Nom de l'utilisateur</span> le <span class="text-gray-700 font-medium">2024-08-18</span>
+                </p>
+
+                <div class="border-t pt-4" id="messages-container">
+                    <!-- Message Example -->
+                    <div class="flex space-x-4 mb-6">
+                        <div class="flex-shrink-0">
+                            <div class="h-12 w-12 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1 bg-orange-50 p-4 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold text-gray-800">Nom de l'utilisateur</span>
+                                <span class="text-xs text-gray-500">le 2024-08-18</span>
+                            </div>
+                            <p class="text-gray-700">Contenu du message ici. C'est le premier message du sujet, il peut être assez long pour bien détailler la question ou le point de départ de la discussion.</p>
+                        </div>
+                    </div>
+
+                    <!-- Reply Example -->
+                    <div class="flex space-x-4">
+                        <div class="flex-shrink-0">
+                            <div class="h-12 w-12 bg-gray-300 rounded-full"></div>
+                        </div>
+                        <div class="flex-1 bg-orange-50 p-4 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold text-gray-800">Autre Utilisateur</span>
+                                <span class="text-xs text-gray-500">le 2024-08-18</span>
+                            </div>
+                            <p class="text-gray-700">C'est une excellente question. Je pense que la meilleure façon de commencer est de se familiariser avec les concepts de base des SGBD relationnels.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reply Form -->
+                <div class="mt-8 border-t pt-8">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Répondre</h3>
+                    <textarea id="reply-textarea" class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500 resize-none" placeholder="Écrivez votre message..."></textarea>
+                    <button onclick="postReply()" class="mt-4 px-6 py-2 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700">Envoyer le message</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Right Sidebar - Fixe (ne suit pas le défilement) -->
+    <aside class="right-sidebar mobile-hidden md:block sidebar-container">
+        <div class="mb-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-2">Sujets recommandés</h2>
+            <ul class="space-y-4">
+                <li class="flex items-center justify-between py-2">
+                    <div class="flex-1">
+                        <a href="#" class="block text-gray-600 hover:text-orange-600">Comment fonctionne l'IA ?</a>
+                        <p class="text-sm text-gray-500">
+                            Créé par <span class="text-gray-700 font-medium">Nom de l'utilisateur</span> le <span class="text-gray-700 font-medium">2024-08-17</span>
+                        </p>
+                        <!-- Category added here -->
+                        <span class="bg-purple-200 text-purple-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">IA</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                    <div class="flex-1">
+                        <a href="#" class="block text-gray-600 hover:text-orange-600">Les meilleures pratiques pour le développement web</a>
+                        <p class="text-sm text-gray-500">
+                            Créé par <span class="text-gray-700 font-medium">Jane Doe</span> le <span class="text-gray-700 font-medium">2024-08-16</span>
+                        </p>
+                        <!-- Category added here -->
+                        <span class="bg-amber-200 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">Web</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                    <div class="flex-1">
+                        <a href="#" class="block text-gray-600 hover:text-orange-600">Introduction à Tailwind CSS</a>
+                        <p class="text-sm text-gray-500">
+                            Créé par <span class="text-gray-700 font-medium">John Smith</span> le <span class="text-gray-700 font-medium">2024-08-15</span>
+                        </p>
+                        <!-- Category added here -->
+                        <span class="bg-blue-200 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">CSS</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                    <div class="flex-1">
+                        <a href="#" class="block text-gray-600 hover:text-orange-600">Les bases de JavaScript moderne</a>
+                        <p class="text-sm text-gray-500">
+                            Créé par <span class="text-gray-700 font-medium">Alice Johnson</span> le <span class="text-gray-700 font-medium">2024-08-14</span>
+                        </p>
+                        <!-- Category added here -->
+                        <span class="bg-yellow-200 text-yellow-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">JavaScript</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                    <div class="flex-1">
+                        <a href="#" class="block text-gray-600 hover:text-orange-600">Débuter avec React en 2024</a>
+                        <p class="text-sm text-gray-500">
+                            Créé par <span class="text-gray-700 font-medium">Mike Taylor</span> le <span class="text-gray-700 font-medium">2024-08-13</span>
+                        </p>
+                        <!-- Category added here -->
+                        <span class="bg-cyan-200 text-cyan-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">React</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </li>
+                <li class="flex items-center justify-between py-2">
+                    <div class="flex-1">
+                        <a href="#" class="block text-gray-600 hover:text-orange-600">Optimisation des performances SQL</a>
+                        <p class="text-sm text-gray-500">
+                            Créé par <span class="text-gray-700 font-medium">Sarah Connor</span> le <span class="text-gray-700 font-medium">2024-08-12</span>
+                        </p>
+                        <!-- Category added here -->
+                        <span class="bg-rose-200 text-rose-800 text-xs font-semibold px-2.5 py-0.5 rounded-full mt-1 inline-block">Base de données</span>
+                    </div>
+                    <div class="flex-shrink-0">
+                        <div class="h-8 w-8 bg-gray-300 inline-block"></div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </aside>
+</div>
+
+<!-- Footer -->
+<footer class="bg-gray-800 text-white py-8 mt-8">
+    <div class="container text-center">
+        <p class="text-sm">
+            © 2024 Forum de discussion. Tous droits réservés.
+        </p>
+        <div class="flex justify-center space-x-4 mt-4 text-sm">
+            <a href="#" class="text-gray-400 hover:text-white">À propos</a>
+            <a href="#" class="text-gray-400 hover:text-white">Contact</a>
+            <a href="#" class="text-gray-400 hover:text-white">Politique de confidentialité</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Function to toggle the visibility of the favorites list
+    function toggleFavorites() {
+        const list = document.getElementById('favorites-list');
+        const arrow = document.getElementById('favorites-arrow');
+        if (list.classList.contains('hidden')) {
+            list.classList.remove('hidden');
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            list.classList.add('hidden');
+            arrow.style.transform = 'rotate(-90deg)';
+        }
+    }
+
+    // Function to toggle the visibility of the recently visited list
+    function toggleRecent() {
+        const list = document.getElementById('recent-list');
+        const arrow = document.getElementById('recent-arrow');
+        if (list.classList.contains('hidden')) {
+            list.classList.remove('hidden');
+            arrow.style.transform = 'rotate(0deg)';
+        } else {
+            list.classList.add('hidden');
+            arrow.style.transform = 'rotate(-90deg)';
+        }
+    }
+
+    // Function to show the detailed subject view and hide the topic list
+    function showSubjectView() {
+        document.getElementById('topic-list-section').classList.add('hidden');
+        document.getElementById('subject-view-section').classList.remove('hidden');
+    }
+
+    // Function to hide the detailed subject view and show the topic list
+    function hideSubjectView() {
+        document.getElementById('subject-view-section').classList.add('hidden');
+        document.getElementById('topic-list-section').classList.remove('hidden');
+    }
+
+    // Function to simulate posting a new reply
+    function postReply() {
+        const textarea = document.getElementById('reply-textarea');
+        const message = textarea.value.trim();
+
+        if (message === "") {
+            // Using a simple alert, as a real-world app would use a more sophisticated modal or message box.
+            alert("Veuillez écrire un message avant de l'envoyer.");
+            return;
+        }
+
+        const messagesContainer = document.getElementById('messages-container');
+        const today = new Date();
+        const dateString = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        
+        const newMessageHtml = `
+            <div class="flex space-x-4 mb-6">
+                <div class="flex-shrink-0">
+                    <div class="h-12 w-12 bg-gray-300 rounded-full"></div>
+                </div>
+                <div class="flex-1 bg-orange-50 p-4 rounded-lg">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-semibold text-gray-800">Votre Nom d'Utilisateur</span>
+                        <span class="text-xs text-gray-500">le ${dateString}</span>
+                    </div>
+                    <p class="text-gray-700">${message}</p>
+                </div>
+            </div>
+        `;
+
+        messagesContainer.innerHTML += newMessageHtml;
+        textarea.value = "";
+    }
+
+</script>
+
+</body>
+</html>
